@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Title bar -->
+    <div id="title-bar">
+      <span class="title-text">🍅 Pomodoro</span>
+      <button id="btn-close" class="title-btn" title="Close to tray">✕</button>
+    </div>
+
+    <!-- Timer display -->
+    <div id="timer-container">
+      <svg id="progress-ring" viewBox="0 0 200 200">
+        <circle class="ring-bg" cx="100" cy="100" r="90" />
+        <circle class="ring-progress" cx="100" cy="100" r="90" />
+      </svg>
+      <div id="timer-display">
+        <span id="time-text">25:00</span>
+      </div>
+    </div>
+
+    <!-- Mode indicator -->
+    <div id="mode-indicator">
+      <span id="mode-label">专注</span>
+    </div>
+
+    <!-- Controls -->
+    <div id="controls">
+      <button id="btn-start" class="control-btn primary">开始</button>
+      <button id="btn-reset" class="control-btn">重置</button>
+    </div>
+
+    <!-- Session counter -->
+    <div id="session-info">
+      已完成 <span id="session-count">0</span> 个番茄
+    </div>
+
+    <!-- Settings -->
+    <div id="settings">
+      <div class="setting-row">
+        <label>工作时长 (分)</label>
+        <input type="number" id="input-work" value="25" min="1" max="60">
+      </div>
+      <div class="setting-row">
+        <label>短休时长 (分)</label>
+        <input type="number" id="input-short-break" value="5" min="1" max="30">
+      </div>
+      <div class="setting-row">
+        <label>长休时长 (分)</label>
+        <input type="number" id="input-long-break" value="15" min="1" max="60">
+      </div>
+      <div class="setting-row">
+        <label>窗口置顶</label>
+        <input type="checkbox" id="input-ontop">
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

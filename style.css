@@ -1,0 +1,214 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: transparent;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  -webkit-app-region: no-drag;
+}
+
+#app {
+  width: 360px;
+  height: 500px;
+  background: linear-gradient(rgba(26, 26, 46, 0.7), rgba(26, 26, 46, 0.7)),
+              url('assets/bg.png') center / cover no-repeat;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+/* Title bar */
+#title-bar {
+  width: calc(100% + 48px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.title-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #aaa;
+  letter-spacing: 0.5px;
+}
+
+.title-btn {
+  -webkit-app-region: no-drag;
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.title-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* Timer */
+#timer-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin-top: 8px;
+}
+
+#progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 6;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: #e74c3c;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 565.49;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s linear;
+}
+
+#timer-display {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#time-text {
+  font-size: 48px;
+  font-weight: 200;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mode */
+#mode-indicator {
+  margin-top: 12px;
+}
+
+#mode-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.15);
+  padding: 4px 16px;
+  border-radius: 12px;
+}
+
+/* Controls */
+#controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.control-btn {
+  padding: 10px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #2a2a4a;
+  color: #ccc;
+}
+
+.control-btn:hover {
+  background: #3a3a5a;
+}
+
+.control-btn.primary {
+  background: #e74c3c;
+  color: #fff;
+}
+
+.control-btn.primary:hover {
+  background: #c0392b;
+}
+
+/* Session info */
+#session-info {
+  font-size: 12px;
+  color: #999;
+  margin-top: 16px;
+}
+
+#session-count {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+/* Settings */
+#settings {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #2a2a4a;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.setting-row label {
+  font-size: 12px;
+  color: #888;
+}
+
+.setting-row input[type="number"] {
+  width: 52px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid #2a2a4a;
+  background: #16213e;
+  color: #ccc;
+  font-size: 12px;
+  text-align: center;
+}
+
+.setting-row input[type="number"]:focus {
+  outline: none;
+  border-color: #e74c3c;
+}
+
+.setting-row input[type="checkbox"] {
+  accent-color: #e74c3c;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
