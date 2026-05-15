@@ -1,3 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;500&display=swap');
+
+/* ============================================================
+   Design: Brutalist Clockwork
+   A precision timepiece — raw textures, luminous indicators,
+   mechanical controls. Industrial luxury, not cute.
+   ============================================================ */
+
+:root {
+  --bg-deep: #0a0a0c;
+  --bg-surface: #121215;
+  --bg-elevated: #1a1a1e;
+  --text-primary: #e4e4e4;
+  --text-muted: #5c5c64;
+  --text-dim: #3a3a40;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-active: rgba(255, 255, 255, 0.12);
+  --color-work: #ff4633;
+  --color-work-dim: rgba(255, 70, 51, 0.18);
+  --color-short-break: #2ee089;
+  --color-short-dim: rgba(46, 224, 137, 0.18);
+  --color-long-break: #4d8eff;
+  --color-long-dim: rgba(77, 142, 255, 0.18);
+  --font-mono: 'IBM Plex Mono', 'SF Mono', 'Menlo', 'Cascadia Code', monospace;
+  --font-sans: 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --transition-fast: 150ms ease;
+  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,70 +36,115 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   background: transparent;
-  color: #fff;
+  color: var(--text-primary);
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
   -webkit-app-region: no-drag;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* ---- App shell ---- */
 #app {
+  position: relative;
   width: 360px;
-  height: 500px;
-  background: linear-gradient(rgba(26, 26, 46, 0.7), rgba(26, 26, 46, 0.7)),
-              url('assets/bg.png') center / cover no-repeat;
-  border-radius: 16px;
+  height: 540px;
+  background: var(--bg-surface);
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0 24px 24px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  padding: 0 28px 20px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 24px 80px rgba(0, 0, 0, 0.6);
   overflow: hidden;
+  animation: app-reveal 500ms ease both;
 }
 
-/* Title bar */
+@keyframes app-reveal {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---- Grain texture ---- */
+#texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* ---- Title bar ---- */
 #title-bar {
-  width: calc(100% + 48px);
+  position: relative;
+  z-index: 2;
+  width: calc(100% + 56px);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 12px 20px;
+  gap: 8px;
+  padding: 14px 20px 10px;
   -webkit-app-region: drag;
   user-select: none;
 }
 
+.title-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-work);
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
 .title-text {
-  font-size: 13px;
-  font-weight: 600;
-  color: #aaa;
-  letter-spacing: 0.5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 .title-btn {
   -webkit-app-region: no-drag;
+  margin-left: auto;
   background: none;
   border: none;
-  color: #666;
-  font-size: 16px;
+  color: var(--text-dim);
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 4px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
 }
 
 .title-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  color: var(--text-primary);
 }
 
-/* Timer */
+/* ---- Timer container ---- */
 #timer-container {
   position: relative;
-  width: 200px;
-  height: 200px;
-  margin-top: 8px;
+  z-index: 2;
+  width: 210px;
+  height: 210px;
+  margin-top: 4px;
+  animation: timer-enter 600ms 100ms ease both;
+}
+
+@keyframes timer-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 #progress-ring {
@@ -77,22 +153,37 @@ body {
   transform: rotate(-90deg);
 }
 
-.ring-bg {
+/* Track — barely visible */
+.ring-track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.12);
-  stroke-width: 6;
+  stroke: var(--border-subtle);
+  stroke-width: 5;
 }
 
+/* Glow — blurred duplicate behind the progress arc */
+.ring-glow {
+  fill: none;
+  stroke: var(--color-work);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 540.35;
+  stroke-dashoffset: 0;
+  opacity: 0.5;
+  transition: stroke-dashoffset 0.3s linear;
+}
+
+/* Progress — the sharp arc on top */
 .ring-progress {
   fill: none;
-  stroke: #e74c3c;
-  stroke-width: 6;
+  stroke: var(--color-work);
+  stroke-width: 5;
   stroke-linecap: round;
-  stroke-dasharray: 565.49;
+  stroke-dasharray: 540.35;
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 0.3s linear;
 }
 
+/* Timer text */
 #timer-display {
   position: absolute;
   top: 0;
@@ -105,110 +196,276 @@ body {
 }
 
 #time-text {
-  font-size: 48px;
-  font-weight: 200;
-  letter-spacing: 2px;
+  font-family: var(--font-mono);
+  font-size: 50px;
+  font-weight: 300;
+  letter-spacing: 3px;
   font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  margin-top: -2px;
 }
 
-/* Mode */
+/* ---- Mode indicator ---- */
 #mode-indicator {
-  margin-top: 12px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  animation: timer-enter 600ms 200ms ease both;
+}
+
+#mode-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-work);
+  transition: background var(--transition-smooth);
 }
 
 #mode-label {
-  font-size: 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 500;
-  color: #e74c3c;
-  background: rgba(231, 76, 60, 0.15);
-  padding: 4px 16px;
-  border-radius: 12px;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+  transition: color var(--transition-smooth);
 }
 
-/* Controls */
+/* ---- Controls ---- */
 #controls {
+  position: relative;
+  z-index: 2;
   display: flex;
-  gap: 12px;
-  margin-top: 20px;
+  gap: 10px;
+  margin-top: 18px;
+  animation: timer-enter 600ms 300ms ease both;
 }
 
 .control-btn {
-  padding: 10px 28px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
   border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
   cursor: pointer;
-  background: #2a2a4a;
-  color: #ccc;
-}
-
-.control-btn:hover {
-  background: #3a3a5a;
+  padding: 10px 0;
+  transition: all var(--transition-fast);
+  position: relative;
 }
 
 .control-btn.primary {
-  background: #e74c3c;
+  width: 140px;
+  background: var(--color-work);
   color: #fff;
+  border-radius: var(--radius-md);
 }
 
 .control-btn.primary:hover {
-  background: #c0392b;
+  background: #ff5c4a;
+  box-shadow: 0 4px 20px rgba(255, 70, 51, 0.3);
 }
 
-/* Session info */
+.control-btn.primary:active {
+  transform: scale(0.97);
+  transition: transform 80ms ease;
+}
+
+.control-btn.secondary {
+  width: 80px;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.control-btn.secondary:hover {
+  color: var(--text-primary);
+  border-color: var(--border-active);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.control-btn.secondary:active {
+  transform: scale(0.97);
+  transition: transform 80ms ease;
+}
+
+/* ---- Session info ---- */
 #session-info {
-  font-size: 12px;
-  color: #999;
-  margin-top: 16px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  animation: timer-enter 600ms 400ms ease both;
+}
+
+.session-divider {
+  display: inline-block;
+  width: 16px;
+  height: 1px;
+  background: var(--border-active);
 }
 
 #session-count {
-  color: #e74c3c;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
-/* Settings */
-#settings {
-  width: 100%;
+/* ---- Settings toggle ---- */
+.settings-toggle {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid #2a2a4a;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.settings-toggle:hover {
+  color: var(--text-muted);
+}
+
+.settings-toggle svg {
+  transition: transform var(--transition-smooth);
+}
+
+.settings-toggle.open svg {
+  transform: rotate(180deg);
+}
+
+/* ---- Settings panel ---- */
+#settings {
+  position: relative;
+  z-index: 2;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  animation: timer-enter 600ms 500ms ease both;
 }
 
 .setting-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 3px 0;
 }
 
 .setting-row label {
   font-size: 12px;
-  color: #888;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+}
+
+.setting-unit {
+  color: var(--text-dim);
+  font-size: 10px;
 }
 
 .setting-row input[type="number"] {
-  width: 52px;
-  padding: 4px 6px;
-  border-radius: 4px;
-  border: 1px solid #2a2a4a;
-  background: #16213e;
-  color: #ccc;
+  width: 48px;
+  padding: 5px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
   font-size: 12px;
+  font-weight: 500;
   text-align: center;
+  transition: border-color var(--transition-fast);
+  -moz-appearance: textfield;
+}
+
+.setting-row input[type="number"]::-webkit-inner-spin-button,
+.setting-row input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
 }
 
 .setting-row input[type="number"]:focus {
   outline: none;
-  border-color: #e74c3c;
+  border-color: var(--border-active);
 }
 
-.setting-row input[type="checkbox"] {
-  accent-color: #e74c3c;
-  width: 16px;
-  height: 16px;
+/* ---- Toggle switch ---- */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 32px;
+  height: 18px;
   cursor: pointer;
 }
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  transition: all var(--transition-fast);
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  left: 2px;
+  bottom: 2px;
+  background: var(--text-dim);
+  border-radius: 50%;
+  transition: all var(--transition-fast);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  border-color: var(--color-work);
+  background: var(--color-work-dim);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  background: var(--color-work);
+  transform: translateX(14px);
+}
+
+/* ============================================================
+   State-driven styles — applied via JS
+   ============================================================ */
+
+/* Running glow animation */
+#app.running .ring-glow {
+  animation: breathe 2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.7; }
+}
+
+/* Glow filter per mode */
+.ring-glow.filter-work  { filter: url(#glow-work); }
+.ring-glow.filter-short { filter: url(#glow-short); }
+.ring-glow.filter-long  { filter: url(#glow-long); }

@@ -28,7 +28,7 @@ let isQuitting = false;  // 是否正在退出（用于区分"关闭窗口"和"�
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 380,          // 窗口宽度（像素）
-    height: 520,         // 窗口高度（像素）
+    height: 560,         // 窗口高度（像素）
     resizable: false,    // 禁止拖拽调整大小
     frame: false,        // 无边框窗口（自定义标题栏）
     transparent: true,   // 背景透明（配合 CSS border-radius 实现圆角）

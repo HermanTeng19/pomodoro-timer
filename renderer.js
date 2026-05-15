@@ -3,7 +3,7 @@ const MODES = { WORK: 'WORK', SHORT_BREAK: 'SHORT_BREAK', LONG_BREAK: 'LONG_BREA
 const STATES = { IDLE: 'IDLE', RUNNING: 'RUNNING', PAUSED: 'PAUSED' };
 
 const modeLabels = { WORK: '专注', SHORT_BREAK: '短休', LONG_BREAK: '长休' };
-const modeColors = { WORK: '#e74c3c', SHORT_BREAK: '#2ecc71', LONG_BREAK: '#3498db' };
+const modeColors = { WORK: '#ff4633', SHORT_BREAK: '#2ee089', LONG_BREAK: '#4d8eff' };
 
 let state = STATES.IDLE;
 let mode = MODES.WORK;
@@ -20,12 +20,18 @@ const btnStart = document.getElementById('btn-start');
 const btnReset = document.getElementById('btn-reset');
 const btnClose = document.getElementById('btn-close');
 const ringProgress = document.querySelector('.ring-progress');
+const ringGlow = document.querySelector('.ring-glow');
+const modeDot = document.getElementById('mode-dot');
+const appEl = document.getElementById('app');
+const btnSettingsToggle = document.getElementById('btn-settings-toggle');
+const settingsPanel = document.getElementById('settings');
+const settingsChevron = document.getElementById('settings-chevron');
 const inputWork = document.getElementById('input-work');
 const inputShortBreak = document.getElementById('input-short-break');
 const inputLongBreak = document.getElementById('input-long-break');
 const inputOntop = document.getElementById('input-ontop');
 
-const CIRCUMFERENCE = 2 * Math.PI * 90; // ~565.49
+const CIRCUMFERENCE = 2 * Math.PI * 86; // ~540.35
 
 function getDuration(m) {
   if (m === MODES.WORK) return parseInt(inputWork.value) * 60;
@@ -42,11 +48,30 @@ function formatTime(s) {
 function updateDisplay() {
   timeText.textContent = formatTime(secondsRemaining);
   const progress = 1 - secondsRemaining / totalSeconds;
-  ringProgress.setAttribute('stroke-dashoffset', CIRCUMFERENCE * progress);
-  ringProgress.setAttribute('stroke', modeColors[mode]);
+  const offset = CIRCUMFERENCE * progress;
+  const color = modeColors[mode];
+
+  ringProgress.setAttribute('stroke-dashoffset', offset);
+  ringProgress.setAttribute('stroke', color);
+  ringGlow.setAttribute('stroke-dashoffset', offset);
+  ringGlow.setAttribute('stroke', color);
+
+  // Glow filter class
+  ringGlow.classList.remove('filter-work', 'filter-short', 'filter-long');
+  if (mode === MODES.WORK) ringGlow.classList.add('filter-work');
+  else if (mode === MODES.SHORT_BREAK) ringGlow.classList.add('filter-short');
+  else ringGlow.classList.add('filter-long');
+
+  // Mode indicator
   modeLabel.textContent = modeLabels[mode];
-  modeLabel.style.color = modeColors[mode];
-  modeLabel.style.background = modeColors[mode] + '26';
+  modeDot.style.background = color;
+
+  // Running state
+  if (state === STATES.RUNNING) {
+    appEl.classList.add('running');
+  } else {
+    appEl.classList.remove('running');
+  }
 
   const trayTitle = formatTime(secondsRemaining) + ' - ' + modeLabels[mode];
   try {
@@ -64,6 +89,7 @@ function resetToMode(m) {
   clearInterval(timerInterval);
   timerInterval = null;
   btnStart.textContent = '开始';
+  appEl.classList.remove('running');
   updateDisplay();
 }
 
@@ -132,15 +158,16 @@ function tick() {
 
 function startTimer() {
   if (state === STATES.RUNNING) {
-    // Pause
     state = STATES.PAUSED;
     clearInterval(timerInterval);
     timerInterval = null;
     btnStart.textContent = '继续';
+    appEl.classList.remove('running');
     return;
   }
   state = STATES.RUNNING;
   btnStart.textContent = '暂停';
+  appEl.classList.add('running');
   timerInterval = setInterval(tick, 1000);
 }
 
@@ -182,6 +209,19 @@ inputOntop.addEventListener('change', () => {
       window.electronAPI.setAlwaysOnTop(inputOntop.checked);
     }
   } catch (_) { /* ignore */ }
+});
+
+// Settings toggle
+let settingsOpen = true;
+btnSettingsToggle.addEventListener('click', () => {
+  settingsOpen = !settingsOpen;
+  if (settingsOpen) {
+    settingsPanel.style.display = '';
+    btnSettingsToggle.classList.remove('open');
+  } else {
+    settingsPanel.style.display = 'none';
+    btnSettingsToggle.classList.add('open');
+  }
 });
 
 // Request notification permission on load
